@@ -31,6 +31,50 @@ Status 400 range - Failure
 }
 ```
 
+- Token Claims
+    - type: `device`
+    - user_key: `example`
+    - exp: `example`
+
+# Device
+
+## Create Device
+
+- Endpoint: `/rest/device/create`
+- Verb: POST
+- Request:
+
+```json
+{
+    "email": "example",
+    "password": "example",
+    "name": "example"
+}
+```
+
+- Response:
+
+Status 200 - Success
+
+```json
+{
+    "token": "example"
+}
+```
+
+Status 400 range - Failure
+
+```json
+{
+    "message": "example"
+}
+```
+
+- Token Claims
+    - type: `device`
+    - user_key: `example`
+    - device_key: `example`
+
 # User
 
 ## Create
