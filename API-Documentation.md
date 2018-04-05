@@ -1,3 +1,8 @@
+# Notes
+
+- All endpoints except for the one used to register a WebSocket are prefixed by `http://`
+- The WebSocket endpoint is prefixed by `ws://`
+
 # Auth
 
 ## Login
