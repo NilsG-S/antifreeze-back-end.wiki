@@ -129,3 +129,15 @@ Status 400 range - Failure
     "message": "example"
 }
 ```
+
+# WebSocket
+
+## Connect
+
+- Endpoint: `/ws`
+- Verb: GET
+- Example
+
+```
+new WebSocket("ws://<prod_ip_address>:8081/ws");
+```
