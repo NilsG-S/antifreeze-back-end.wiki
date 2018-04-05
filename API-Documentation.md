@@ -75,6 +75,34 @@ Status 400 range - Failure
     - user_key: `example`
     - device_key: `example`
 
+## Create Temp
+
+- Endpoint: `/rest/device/temp`
+- Verb: POST
+- Authorization Header: `Bearer <token_string>`
+- Request:
+
+```json
+{
+    "date": 1522893267,
+    "temp": 0
+}
+```
+
+Note: temperature is in C (int), date is Unix time (int64)
+
+- Response:
+
+Status 200 - Success
+
+Status 400 range - Failure
+
+```json
+{
+    "message": "example"
+}
+```
+
 # User
 
 ## Create
