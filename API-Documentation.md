@@ -85,6 +85,7 @@ Status 400 range - Failure
 - Endpoint: `/rest/device/temp`
 - Verb: POST
 - Authorization Header: `Bearer <token_string>`
+- Token Type: Device
 - Request:
 
 ```json
@@ -126,6 +127,42 @@ Status 400 range - Failure
 - Response:
 
 Status 200 - Success
+
+Status 400 range - Failure
+
+```json
+{
+    "message": "example"
+}
+```
+
+## Get Devices
+
+- Endpoint: `/rest/user/devices`
+- Verb: GET
+- Authorization Header: `Bearer <token_string>`
+- Token Type: User
+
+- Response:
+
+Status 200 - Success
+
+```json
+{
+    "devices": [
+        "device_key": "example",
+        "name": "example",
+        "alarm": 1,
+        "user_key": "example",
+        "history": [
+            {
+                "temp": 1,
+                "date": 1500000000
+            }
+        ]
+    ]
+}
+```
 
 Status 400 range - Failure
 
