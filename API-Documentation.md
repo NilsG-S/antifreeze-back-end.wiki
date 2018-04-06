@@ -150,16 +150,18 @@ Status 200 - Success
 ```json
 {
     "devices": [
-        "device_key": "example",
-        "name": "example",
-        "alarm": 1,
-        "user_key": "example",
-        "history": [
-            {
-                "temp": 1,
-                "date": 1500000000
-            }
-        ]
+        {
+            "device_key": "example",
+            "name": "example",
+            "alarm": 1,
+            "user_key": "example",
+            "history": [
+                {
+                    "temp": 1,
+                    "date": 1500000000
+                }
+            ]
+        }
     ]
 }
 ```
