@@ -109,6 +109,40 @@ Status 400 range - Failure
 }
 ```
 
+## Get Temps
+
+- Endpoint: `/rest/device/temp/:device_key`
+- Verb: GET
+- Authorization Header: `Bearer <token_string>`
+- Token Type: User
+
+Note: use the device key retrieved by Get Devices
+
+- Response:
+
+Status 200 - Success
+
+```json
+{
+    "temps": [
+        {
+            "temp": 10,
+            "date": 1500000000
+        }
+    ]
+}
+```
+
+Date is in Unix time by seconds. JavaScript usually operates off of milliseconds. So you'll have to convert.
+
+Status 400 range - Failure
+
+```json
+{
+    "message": "example"
+}
+```
+
 ## Update Alarm
 
 - Endpoint: `/rest/device/alarm`
@@ -286,6 +320,6 @@ Notes: My suggestion is to use the device key to update a select device with the
     "sub": "/device/alarm",
     "op": 3,
     "device_key": "example",
-    "alarm": null,
+    "alarm": null
 }
 ```
