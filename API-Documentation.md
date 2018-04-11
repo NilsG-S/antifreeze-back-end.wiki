@@ -109,6 +109,37 @@ Status 400 range - Failure
 }
 ```
 
+## Update Alarm
+
+- Endpoint: `/rest/device/alarm`
+- Verb: PUT
+- Authorization Header: `Bearer <token_string>`
+- Token Type: User
+- Request:
+
+```json
+{
+    "device_key": "example",
+    "alarm": null
+}
+```
+
+Note: Alarm is an integer or null.
+ Setting null effectively deletes the alarm.
+ This endpoint pushes the updated alarm to other users via WebSocket.
+
+- Response:
+
+Status 200 - Success
+
+Status 400 range - Failure
+
+```json
+{
+    "message": "example"
+}
+```
+
 # User
 
 ## Create
@@ -244,3 +275,17 @@ Notes: Okay, so this isn't going to work the same way as HTTP GET/PUT/POST/DELET
 Notes: My suggestion is to use the device key to update a select device with the new temperature.
  This would be easiest if you're storing the device in Redux, in a map from device key to device.
  See ImmutableJS for the best way to do this.
+
+### Alarm
+
+- Type: WebSocket receive
+- Content:
+
+```json
+{
+    "sub": "/device/alarm",
+    "op": 3,
+    "device_key": "example",
+    "alarm": null,
+}
+```
