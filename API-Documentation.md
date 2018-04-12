@@ -269,7 +269,8 @@ Failure
 ```json
 {
     "sub": "/auth",
-    "op": 4
+    "op": 4,
+    "message": "example"
 }
 ```
 
@@ -290,6 +291,21 @@ Notes: Okay, so this isn't going to work the same way as HTTP GET/PUT/POST/DELET
 6. Update the current temperature for each device as you receive new temperatures via WebSocket
 
 ## Device
+
+### Add Device
+
+- Type: WebSocket receive
+- Content:
+
+```json
+{
+    "sub": "/device",
+    "op": 1,
+    "device_key": "example",
+    "name": "example",
+    "alarm": null
+}
+```
 
 ### Temp
 
